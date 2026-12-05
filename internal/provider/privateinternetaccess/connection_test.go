@@ -48,7 +48,7 @@ func Test_Provider_GetAPIWireguardConnection(t *testing.T) {
 			}, nil
 		},
 	}
-	provider := New(nil, time.Now, client)
+	provider := New(nil, time.Now, client, nil, nil, false)
 	selection := settings.ServerSelection{
 		VPN:     vpn.Wireguard,
 		Regions: []string{"ca_vancouver"},
@@ -91,7 +91,7 @@ func Test_Provider_GetConnection_wireguard(t *testing.T) {
 	storage := common.NewMockStorage(controller)
 	storage.EXPECT().FilterServers(providers.PrivateInternetAccess, selection).
 		Return([]models.Server{server}, nil)
-	provider := New(storage, time.Now, nil)
+	provider := New(storage, time.Now, nil, nil, nil, false)
 
 	connection, err := provider.GetConnection(t.Context(), selection, false)
 	require.NoError(t, err)

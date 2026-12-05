@@ -7,13 +7,24 @@ import (
 	"github.com/qdm12/gluetun/internal/models"
 )
 
-type nameToServer map[string]models.Server
+// serverKey identifies a single server. Distinct regions can share the same
+// certificate common name, and a region can serve the same name over both VPN
+// types, so the VPN type and the region name are part of the key; only the TCP
+// and UDP records of the same server are merged.
+type serverKey struct {
+	vpn    string
+	region string
+	name   string
+}
 
-func (nts nameToServer) add(vpnType, name, hostname, region string,
+type keyToServer map[serverKey]models.Server
+
+func (kts keyToServer) add(vpnType, region, name, hostname string,
 	tcp, udp, portForward bool, ip netip.Addr,
 ) (change bool) {
-	key := vpnType + "-" + name
-	server, ok := nts[key]
+	key := serverKey{vpn: vpnType, region: region, name: name}
+
+	server, ok := kts[key]
 	if !ok {
 		change = true
 		server.VPN = vpnType
@@ -46,14 +57,14 @@ func (nts nameToServer) add(vpnType, name, hostname, region string,
 		server.IPs = append(server.IPs, ip)
 	}
 
-	nts[key] = server
+	kts[key] = server
 
 	return change
 }
 
-func (nts nameToServer) toServersSlice() (servers []models.Server) {
-	servers = make([]models.Server, 0, len(nts))
-	for _, server := range nts {
+func (kts keyToServer) toServersSlice() (servers []models.Server) {
+	servers = make([]models.Server, 0, len(kts))
+	for _, server := range kts {
 		servers = append(servers, server)
 	}
 	return servers

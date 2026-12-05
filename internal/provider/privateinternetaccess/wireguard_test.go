@@ -78,7 +78,7 @@ func Test_Provider_RegisterWireguard(t *testing.T) {
 			}, nil
 		},
 	}
-	provider := New(nil, time.Now, nil)
+	provider := New(nil, time.Now, nil, nil, nil, false)
 	selectedConnection := models.Connection{
 		Type:        vpn.Wireguard,
 		IP:          selectedServerIP,
