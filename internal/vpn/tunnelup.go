@@ -27,6 +27,7 @@ type tunnelUpData struct {
 	vpnIntf        string
 	gateway        netip.Addr
 	serverName     string // used for PIA
+	hostname       string // used for PIA
 	canPortForward bool   // used for PIA
 	username       string // used for PIA
 	password       string // used for PIA

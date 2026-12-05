@@ -30,6 +30,7 @@ func (l *Loop) startPortForwarding(data tunnelUpData) (err error) {
 			Interface:      data.vpnIntf,
 			Gateway:        data.gateway,
 			ServerName:     data.serverName,
+			Hostname:       data.hostname,
 			CanPortForward: data.canPortForward,
 			Username:       data.username,
 			Password:       data.password,

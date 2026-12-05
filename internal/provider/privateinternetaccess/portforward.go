@@ -44,7 +44,7 @@ func (p *Provider) PortForward(ctx context.Context,
 		return nil, fmt.Errorf("server name %s not found in servers", serverName)
 	}
 
-	privateIPClient, err := newHTTPClient(serverName)
+	privateIPClient, err := newHTTPClient(serverName, objects.Hostname)
 	if err != nil {
 		return nil, fmt.Errorf("creating custom HTTP client: %w", err)
 	}
@@ -117,7 +117,7 @@ func (p *Provider) KeepPortForward(ctx context.Context,
 		return errors.New("gateway is not set")
 	}
 
-	privateIPClient, err := newHTTPClient(objects.ServerName)
+	privateIPClient, err := newHTTPClient(objects.ServerName, objects.Hostname)
 	if err != nil {
 		return fmt.Errorf("creating custom HTTP client: %w", err)
 	}

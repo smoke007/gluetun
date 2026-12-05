@@ -19,6 +19,7 @@ type Settings struct {
 	Interface      string // needed for PIA, PrivateVPN and ProtonVPN, tun0 for example
 	Gateway        netip.Addr
 	ServerName     string // needed for PIA
+	Hostname       string // needed for PIA
 	CanPortForward bool   // needed for PIA
 	ListeningPorts []uint16
 	PortsCount     uint16
@@ -35,6 +36,7 @@ func (s Settings) Copy() (copied Settings) {
 	copied.Interface = s.Interface
 	copied.Gateway = s.Gateway
 	copied.ServerName = s.ServerName
+	copied.Hostname = s.Hostname
 	copied.CanPortForward = s.CanPortForward
 	copied.ListeningPorts = gosettings.CopySlice(s.ListeningPorts)
 	copied.PortsCount = s.PortsCount
@@ -54,6 +56,7 @@ func (s *Settings) OverrideWith(update Settings) {
 	// values from a previous connection.
 	s.Gateway = update.Gateway
 	s.ServerName = update.ServerName
+	s.Hostname = update.Hostname
 	s.CanPortForward = update.CanPortForward
 	s.ListeningPorts = gosettings.OverrideWithSlice(s.ListeningPorts, update.ListeningPorts)
 	s.PortsCount = gosettings.OverrideWithComparable(s.PortsCount, update.PortsCount)
